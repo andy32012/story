@@ -1,4 +1,162 @@
-<!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story</title>
-<style>body{font-family:sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;background:#fff7fb;color:#333;text-align:center}h1{font-size:2rem}</style></head>
-<body><main><h1>Story</h1><p>這個網址 globalio.me 可以使用 ✅</p></main></body></html>
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080f19">
+  <meta name="description" content="《調查隊長》台灣都市奇幻小說。全球停電七分鐘後，一名護理系學生帶著第七調查隊走進黑夜。線上閱讀第一季《萬念會》、第二季《無燈寺》全文。">
+  <title>調查隊長｜萬念會・無燈寺</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="story.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2.3-6.5-2.6-10-2v15c3.5-.6 7-.3 10 2 3-2.3 6.5-2.6 10-2V4c-3.5-.6-7-.3-10 2Zm0 0v15"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 32 32"><path d="M16 0c1.2 11 5 14.5 16 16-11 1.5-14.8 5-16 16C14.8 21 11 17.5 0 16 11 14.5 14.8 11 16 0Z" stroke="none" fill="currentColor"/></symbol>
+  </svg>
+  <header class="topbar" id="top">
+    <div class="wrap bar">
+      <a class="wordmark" href="#top"><img src="assets/mark.svg" alt="" width="38" height="38">調查隊長</a>
+      <nav class="mainnav" aria-label="主選單">
+        <a href="#top" aria-current="location">故事首頁</a><a href="#seasons">分季閱讀</a><a href="#team">人物介紹</a>
+      </nav>
+      <div class="tools">
+        <button class="icon-button" data-act="search" aria-label="搜尋章節" title="搜尋章節"><svg><use href="#i-search"/></svg></button>
+        <span class="rule"></span>
+        <button data-act="saved" aria-label="我的書籤"><svg><use href="#i-save"/></svg><span>我的書籤</span></button>
+        <button class="icon-button mobile-menu" aria-label="開啟選單" aria-expanded="false" data-act="menu"><svg><use href="#i-list"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="title">
+      <div class="landscape"></div>
+      <div class="wrap lead">
+        <div class="genre"><i></i>都市奇幻<svg><use href="#i-star"/></svg>靈異懸疑<i></i></div>
+        <h1 id="title">調查隊長</h1>
+        <p>晚上十一點五十三分，台中一格一格暗了下去。<br>我聽見過世六年的阿公，在樓下喊我去吃冰。<br>七分鐘後，電來了。鬼也來了。</p>
+        <div class="actions">
+          <a class="btn primary" id="start" href="#read/1/1"><svg><use href="#i-book"/></svg><span>開始閱讀</span></a>
+          <button class="btn" data-act="catalog"><svg><use href="#i-list"/></svg>章節目錄</button>
+        </div>
+        <a id="resume-note" hidden></a>
+      </div>
+    </section>
+
+    <div class="wrap content">
+      <noscript>線上閱讀需要 JavaScript。也可以從 <a href="https://github.com/andy32012/story#readme">GitHub 目錄</a>選擇章節。</noscript>
+      <div class="message" hidden id="catalog-error" role="alert">無法載入章節目錄，請確認連線後再試。<button class="link" data-act="reload">重新載入</button></div>
+      <section id="seasons" aria-labelledby="season-heading">
+        <div class="section-head">
+          <h2 id="season-heading">分季閱讀</h2><div class="filigree"></div>
+          <span class="counter" id="total">全 2 季・54 章</span>
+        </div>
+        <div class="covers">
+          <article class="cover" data-season="1">
+            <div class="art"></div>
+            <div class="cover-text">
+              <div class="season-no">第一季<span></span><small>34 章</small></div>
+              <h3>萬念會</h3>
+              <p>填問卷就能換一條毛巾。<br>最後一題問，你最想再見到誰？</p>
+            </div>
+            <button class="link" data-act="season" data-num="1" aria-label="第一季 萬念會，查看章節">查看章節<svg><use href="#i-right"/></svg></button>
+          </article>
+          <article class="cover" data-season="2">
+            <div class="art"></div>
+            <div class="cover-text">
+              <div class="season-no">第二季<span></span><small>20 章</small></div>
+              <h3>無燈寺</h3>
+              <p>電話底下多了一朵黑蓮花。<br>清晨五點零三分，電話沒有響。</p>
+            </div>
+            <button class="link" data-act="season" data-num="2" aria-label="第二季 無燈寺，查看章節">查看章節<svg><use href="#i-right"/></svg></button>
+          </article>
+        </div>
+      </section>
+
+      <section id="team" aria-labelledby="team-heading">
+        <div class="section-head"><h2 id="team-heading">人物介紹</h2><div class="filigree"></div><span class="counter">第七調查隊</span></div>
+        <p class="about">全球停電的那七分鐘，我還是個隔天要考藥理的護理系學生。沒過多久，何主任就把十四個人交到我手上。以前我當過最大的官，是國中的衛生股長。現在，我得讓他們每一個人都活著回家。</p>
+        <div class="people">
+          <article>
+            <div class="portrait"></div>
+            <h3>我<small>第七調查隊長</small></h3>
+            <p>從五樓伸手一抓，接住了阿公送的馬克杯。再一拉，把對面宿舍的窗戶拉到了眼前。</p>
+          </article>
+          <article>
+            <div class="portrait"></div>
+            <h3>沈渡<small>定錨</small></h3>
+            <p>醫學系學生。手一碰，連衝過來的公車都能停住。一次一樣，最多一分鐘。</p>
+          </article>
+          <article>
+            <div class="portrait"></div>
+            <h3>葉橙<small>療傷</small></h3>
+            <p>出勤總抱著保溫袋。吃下她煮的東西，傷口就會好。至於為什麼，她說別問。</p>
+          </article>
+          <article>
+            <div class="portrait"></div>
+            <h3>宋醒<small>入夢</small></h3>
+            <p>隊上最常睡著的人。當你看見他閉著眼睛，他可能正走在別人的夢裡。</p>
+          </article>
+        </div>
+      </section>
+      <footer><a class="wordmark" href="#top"><img src="assets/mark.svg" alt="" width="30" height="30">調查隊長</a><a href="#top">回到頂端<svg class="up"><use href="#i-down"/></svg></a></footer>
+    </div>
+  </main>
+
+  <main id="reader" hidden>
+    <div class="reader-bar">
+      <nav aria-label="閱讀工具">
+        <a href="#top" aria-label="回首頁"><svg class="left"><use href="#i-right"/></svg><span>首頁</span></a>
+        <button data-act="catalog" aria-label="章節目錄"><svg><use href="#i-list"/></svg><span>目錄</span></button>
+        <div id="position"></div>
+        <button class="icon-button type" aria-label="閱讀設定" title="閱讀設定" data-act="prefs">Aa</button>
+        <button class="icon-button" id="save" data-act="mark" aria-label="加入書籤" aria-pressed="false"><svg><use href="#i-save"/></svg></button>
+      </nav>
+      <div class="track"><div id="progress"></div></div>
+    </div>
+    <article class="page">
+      <header class="chapter-head">
+        <p id="volume"></p>
+        <h1 tabindex="-1" id="chapter-title"></h1>
+        <div class="ornament"><svg><use href="#i-star"/></svg></div>
+      </header>
+      <div id="prose" aria-busy="true"></div>
+      <div id="end-note"></div>
+      <nav class="paging" aria-label="章節導覽">
+        <a id="previous"><svg class="left"><use href="#i-right"/></svg><span></span></a>
+        <button class="icon-button" data-act="catalog" aria-label="章節目錄"><svg><use href="#i-list"/></svg></button>
+        <a id="next"><span></span><svg><use href="#i-right"/></svg></a>
+      </nav>
+    </article>
+    <button id="back-top" data-act="back-top" class="icon-button" hidden aria-label="回到章首"><svg class="up"><use href="#i-down"/></svg></button>
+  </main>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <header class="panel-head"><h2 id="panel-title"></h2><button class="icon-button" aria-label="關閉" data-act="close"><svg><use href="#i-close"/></svg></button></header>
+    <section id="catalog" hidden>
+      <label class="search"><svg><use href="#i-search"/></svg><input type="search" aria-label="搜尋兩季章節" placeholder="搜尋兩季的章名或章號" autocomplete="off"></label>
+      <div class="tabs" role="group" aria-label="選擇季別">
+        <button data-num="1" data-act="switch">第一季・萬念會</button>
+        <button data-num="2" data-act="switch">第二季・無燈寺</button>
+      </div>
+      <div class="scroll" id="chapters"></div>
+    </section>
+    <section id="saved" class="scroll" hidden></section>
+    <section id="prefs" hidden>
+      <div class="option"><span>文字大小</span><div class="choices"><button data-act="size" data-delta="-1" aria-label="縮小文字">A−</button><output id="size"></output><button data-act="size" data-delta="1" aria-label="放大文字">A+</button></div></div>
+      <div class="option"><span>字體</span><div class="choices"><button data-act="face" data-value="serif">明體</button><button data-act="face" data-value="sans">黑體</button></div></div>
+      <div class="option"><span>背景</span><div class="choices"><button data-act="theme" data-value="night">夜色</button><button data-act="theme" data-value="paper">暖紙</button><button data-act="theme" data-value="day">白晝</button></div></div>
+    </section>
+  </dialog>
+  <div role="status" aria-live="polite" id="toast" hidden></div>
+</body>
+</html>
