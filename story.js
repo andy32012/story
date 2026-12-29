@@ -95,7 +95,7 @@ function renderText(text) {
   }
   async function load(path) {
     if (window.storyBundle) return window.storyBundle[path];
-    const response = await fetch('./' + path);
+    const response = await fetch('./' + path + '?v=81a2f11bb1');
     if (!response.ok) throw Error('HTTP ' + response.status);
     return response.text();
   }
