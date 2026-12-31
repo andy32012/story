@@ -7,11 +7,19 @@
   <meta name="description" content="《調查隊長》台灣都市奇幻小說。全球停電七分鐘後，一名護理系學生帶著第七調查隊走進黑夜。線上閱讀《萬念會》、《無燈寺》、《五十三分》、《返航》、《明天見》全五季。">
   <title>調查隊長｜萬念會・無燈寺・五十三分・返航・明天見</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=seasons-5">
-  <script defer src="story.js?v=seasons-5"></script>
+  <link rel="stylesheet" href="style.css?v=voice-1">
+  <link rel="stylesheet" href="listen.css?v=1">
+  <script defer src="performance.js?v=1"></script>
+  <script defer src="listen.js?v=1"></script>
+  <script defer src="story.js?v=voice-1"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-phones" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7Z" fill="currentColor"/></symbol>
+    <symbol id="i-mix" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h8m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2.3-6.5-2.6-10-2v15c3.5-.6 7-.3 10 2 3-2.3 6.5-2.6 10-2V4c-3.5-.6-7-.3-10 2Zm0 0v15"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
@@ -46,7 +54,8 @@
         <p>台中停電那晚，過世六年的阿公喊我去吃冰。<br>「等一下喔，我拿錢。」<br>回過神來，我一隻腳已經踩上五樓的窗台。</p>
         <div class="actions">
           <a class="btn primary" id="start" href="#read/1/1"><svg><use href="#i-book"/></svg><span>開始閱讀</span></a>
-          <button class="btn" data-act="catalog"><svg><use href="#i-list"/></svg>章節目錄</button>
+          <button class="btn" id="home-play" data-act="listen" title="多角色朗讀，首次播放約下載 51 MB" disabled><svg><use href="#i-phones"/></svg><span>開始聽書</span></button>
+          <button class="btn" aria-label="章節目錄" title="章節目錄" data-act="catalog"><svg><use href="#i-list"/></svg><span>章節目錄</span></button>
         </div>
         <a id="resume-note" hidden></a>
       </div>
@@ -145,6 +154,7 @@
         <a href="#top" aria-label="回首頁"><svg class="left"><use href="#i-right"/></svg><span>首頁</span></a>
         <button data-act="catalog" aria-label="章節目錄"><svg><use href="#i-list"/></svg><span>目錄</span></button>
         <div id="position"></div>
+        <button id="listen" disabled aria-label="播放有聲書" aria-controls="audio-dock" title="播放有聲書"><svg><use href="#i-phones"/></svg><span>聽書</span></button>
         <button class="icon-button type" aria-label="閱讀設定" title="閱讀設定" data-act="prefs">Aa</button>
         <button class="icon-button" id="save" data-act="mark" aria-label="加入書籤" aria-pressed="false"><svg><use href="#i-save"/></svg></button>
       </nav>
@@ -154,6 +164,8 @@
       <header class="chapter-head">
         <p id="volume"></p>
         <h1 tabindex="-1" id="chapter-title"></h1>
+        <button id="chapter-play" disabled><svg><use href="#i-play"/></svg><span>播放有聲書</span></button>
+        <small id="voice-info">多角色朗讀 · 首播需下載約 51 MB</small>
         <div class="ornament"><svg><use href="#i-star"/></svg></div>
       </header>
       <div id="prose" aria-busy="true"></div>
@@ -164,6 +176,28 @@
         <a id="next"><span></span><svg><use href="#i-right"/></svg></a>
       </nav>
     </article>
+    <aside id="audio-dock" hidden aria-label="有聲書播放器">
+      <div id="audio-settings" hidden>
+        <div class="audio-setting"><label for="speaker">這句由誰說</label><select id="speaker"></select></div>
+        <div class="audio-setting"><label for="engine">朗讀方式</label><select id="engine"><option value="cast">多角色配音</option><option value="system">裝置朗讀</option></select></div>
+        <div class="audio-setting"><label for="volume-audio">音量</label><input id="volume-audio" type="range" min="0" max="1" step="0.05" value="1"></div>
+        <div class="audio-setting"><label><input id="follow" type="checkbox" checked> 跟隨文字</label><label><input id="continue" type="checkbox" checked> 自動播下一章</label></div>
+        <button id="rewind">從章首播放</button>
+        <small id="audio-notes">多角色配音在本機合成。播放時點正文可跳段，角色修改只保存在這台裝置。</small>
+      </div>
+      <div class="audio-meta"><span id="audio-person"></span><span id="audio-quote"></span>
+        <span id="audio-count"></span><button aria-label="關閉播放器" id="audio-close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <input type="range" id="audio-seek" min="0" max="1" step="1" value="0" aria-label="朗讀位置">
+      <div class="audio-controls">
+        <button aria-label="語速" id="audio-rate">1×</button>
+        <button aria-label="上一句" id="audio-prev"><svg class="left"><use href="#i-skip"/></svg></button>
+        <button aria-label="播放" id="audio-toggle"><svg><use href="#i-play"/></svg></button>
+        <button aria-label="下一句" id="audio-next"><svg><use href="#i-skip"/></svg></button>
+        <button aria-label="有聲書設定" id="audio-prefs" aria-controls="audio-settings" aria-expanded="false"><svg><use href="#i-mix"/></svg></button>
+      </div>
+      <div id="audio-status" role="status" hidden></div>
+    </aside>
     <button id="back-top" data-act="back-top" class="icon-button" hidden aria-label="回到章首"><svg class="up"><use href="#i-down"/></svg></button>
   </main>
 

@@ -103,6 +103,8 @@ function renderText(text) {
     const last = byId(state.last);
     $('#start').href = last ? href(last) : '#read/1/1';
     $('#start span').textContent = last ? '繼續閱讀' : '開始閱讀';
+    $('#home-play').disabled = !audioBook || !chapters.length;
+    $('#home-play span').textContent = last ? '從這章聽' : '開始聽書';
     const note = $('#resume-note');
     note.hidden = !last;
     if (last) {
@@ -127,6 +129,15 @@ function renderText(text) {
       item.append(remove);
     } else if (ch.id in state.marks) {
       a.append(icon('save'));
+    }
+    if (mode === 'chapter' || mode === 'search') {
+      const play = el('button', '', 'icon-button row-play');
+      play.dataset.act = 'listen';
+      play.dataset.id = ch.id;
+      play.setAttribute('aria-label', '播放' + caption(ch));
+      play.title = '播放有聲書';
+      play.append(icon('phones'));
+      item.append(play);
     }
     return item;
   }
@@ -183,6 +194,10 @@ function renderText(text) {
     $('#save').title = $('#save').getAttribute('aria-label');
     $('#save').disabled = !ready;
   }
+
+  const audioBook = window.createStoryAudio?.({ prose, reader, toast, locationInChapter,
+    go: ch => { location.hash = href(ch); }
+  });
 
   // Positions are paragraph indices with a fractional offset, not fixed pixel counts.
   function locationInChapter() {
@@ -255,6 +270,7 @@ function renderText(text) {
       progress();
       markButton();
       remember();
+      audioBook?.attach(ch, next);
     } catch {
       if (version !== ticket) return;
       const retry = el('button', '重新載入本章', 'link');
@@ -281,6 +297,7 @@ function renderText(text) {
     const ticket = ++version;
     const hash = location.hash;
     const ch = hash.startsWith('#read/') && byId(hash.slice(6));
+    audioBook?.leave(ch?.id);
     const at = bookmarkTarget;
     bookmarkTarget = undefined;
     if (ch) {
@@ -332,6 +349,12 @@ function renderText(text) {
     const { act, num, id, value, delta } = button.dataset;
     if (act !== 'menu') menu(false);
     switch (act) {
+      case 'listen': {
+        const target = byId(id || state.last) || chapters[0];
+        if (panel.open) panel.close();
+        if (target) audioBook?.request(target);
+        break;
+      }
       case 'menu': menu(button.getAttribute('aria-expanded') !== 'true'); break;
       case 'close': panel.close(); break;
       case 'catalog': case 'search': case 'season':
@@ -370,7 +393,7 @@ function renderText(text) {
   });
   search.addEventListener('input', catalog);
   document.addEventListener('keydown', e => {
-    if (panel.open) return;
+    if (panel.open || e.target.matches('input,select,textarea')) return;
     if (e.key === 'Escape') menu(false);
     if (!current || !ready || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key === 'ArrowRight') $('#next').click();
