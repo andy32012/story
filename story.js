@@ -95,7 +95,7 @@ function renderText(text) {
   }
   async function load(path) {
     if (window.storyBundle) return window.storyBundle[path];
-    const response = await fetch('./' + path + '?v=81a2f11bb1');
+    const response = await fetch('./' + path + '?v=seasons-5');
     if (!response.ok) throw Error('HTTP ' + response.status);
     return response.text();
   }
@@ -137,7 +137,7 @@ function renderText(text) {
     const rows = chapters.filter(ch => {
       if (!query) return ch.season === activeSeason;
       if (/^\d+$/.test(query)) return Number(query) === ch.num;
-      return caption(ch).toLowerCase().includes(query) || query === '第' + ch.num + '章';
+      return ch.volume.toLowerCase().includes(query) || caption(ch).toLowerCase().includes(query) || query === '第' + ch.num + '章';
     });
     list.replaceChildren(...rows.map(ch => row(ch, query ? 'search' : 'chapter')));
     if (!rows.length) list.append(el('p', chapters.length ? '找不到這個章節，試試其他章名或章號。' : '目錄尚未載入。', 'empty'));
@@ -240,7 +240,7 @@ function renderText(text) {
     const i = chapters.indexOf(ch);
     const prev = chapters[i - 1], next = chapters[i + 1];
     navLink('#previous', prev, prev && prev.season !== ch.season ? '上一季末章' : '上一章');
-    navLink('#next', next, next && next.season !== ch.season ? '第二季首章' : '下一章');
+    navLink('#next', next, next && next.season !== ch.season ? next.label + '首章' : '下一章');
     $('#end-note').textContent = !next ? '已讀到最後一章' : ch.num + ' / ' + chapters.filter(c => c.season === ch.season).length;
     prose.setAttribute('aria-busy', 'true');
     prose.replaceChildren(el('p', '載入中…'));

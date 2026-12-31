@@ -70,6 +70,10 @@ h2{font-size:clamp(26px,2.15vw,34px);letter-spacing:.1em}
 .cover{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:260px;aspect-ratio:2.12;padding:clamp(23px,2.3vw,37px) clamp(24px,2.6vw,42px);overflow:hidden;background:#0b1722;border-radius:13px;box-shadow:inset 0 0 0 1px #bdcbd222}
 .art{background:url("assets/seasons.webp") no-repeat center 0/100% 200%;z-index:-2;transition:transform .65s ease}
 .cover[data-season="2"] .art{background-position:center 100%}
+.cover:nth-child(n+3) .art{background-image:url("assets/later-seasons.webp");background-size:auto 300%;background-position:90% 0}
+.cover[data-season="4"] .art{background-position-y:50%}
+.cover[data-season="5"] .art{background-position-y:100%}
+@media(min-width:801px){.covers .cover[data-season="5"]{grid-column:1/-1;aspect-ratio:3}}
 .cover:after{content:"";background:linear-gradient(90deg,#05101bf2,#06121dba 32%,transparent 75%),linear-gradient(0deg,#050f1ba6,transparent 38%);border-radius:inherit;border:1px solid #c9d6e037}
 .cover:hover .art{transform:scale(1.045)}
 .cover:hover:after,.cover:focus-within:after{border-color:#ebc38ba6}
@@ -109,7 +113,8 @@ dialog::backdrop{background:#000914bf;backdrop-filter:blur(6px)}
 .search input{min-width:0;flex:1;outline:0;font-size:16px;color:#f0f0ef}
 .search input::placeholder{color:#909fb0}
 .tabs{display:flex;border-bottom:1px solid var(--line)}
-.tabs button{flex:1;padding-block:10px 14px;color:var(--muted);border-bottom:2px solid transparent;font-size:15px}
+.tabs button{flex:1;flex-direction:column;gap:0;line-height:1.5;padding-block:7px;color:var(--muted);border-bottom:2px solid transparent;font-size:15px}
+.tabs span{font-size:13px}
 .tabs [aria-pressed=true]{color:var(--gold);border-color:currentColor}
 .scroll{overflow:auto;overscroll-behavior:contain;padding:0 25px 20px;scrollbar-color:#424f5f transparent;scrollbar-width:thin}
 #chapters{height:min(52vh,510px);height:min(52dvh,510px)}
@@ -239,6 +244,7 @@ dialog::backdrop{background:#000914bf;backdrop-filter:blur(6px)}
   .panel-head{padding:13px 14px 12px 20px}
   .panel-head h2{font-size:22px}
   .search{margin:0 18px 12px}
+  .tabs button{font-size:14px}
   .scroll{padding:0 18px 14px}
   .row a{font-size:15px;gap:8px}
   .row small{font-size:12px}

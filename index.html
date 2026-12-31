@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#080f19">
-  <meta name="description" content="《調查隊長》台灣都市奇幻小說。全球停電七分鐘後，一名護理系學生帶著第七調查隊走進黑夜。線上閱讀第一季《萬念會》、第二季《無燈寺》全文。">
-  <title>調查隊長｜萬念會・無燈寺</title>
+  <meta name="description" content="《調查隊長》台灣都市奇幻小說。全球停電七分鐘後，一名護理系學生帶著第七調查隊走進黑夜。線上閱讀《萬念會》、《無燈寺》、《五十三分》、《返航》、《明天見》全五季。">
+  <title>調查隊長｜萬念會・無燈寺・五十三分・返航・明天見</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="story.js?v=81a2f11bb1"></script>
+  <link rel="stylesheet" href="style.css?v=seasons-5">
+  <script defer src="story.js?v=seasons-5"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -58,7 +58,7 @@
       <section id="seasons" aria-labelledby="season-heading">
         <div class="section-head">
           <h2 id="season-heading">分季閱讀</h2><div class="filigree"></div>
-          <span class="counter" id="total">全 2 季・54 章</span>
+          <span class="counter" id="total">全 5 季・86 章</span>
         </div>
         <div class="covers">
           <article class="cover" data-season="1">
@@ -78,6 +78,33 @@
               <p>電話底下多了一朵黑蓮花。<br>清晨五點零三分，電話沒有響。</p>
             </div>
             <button class="link" data-act="season" data-num="2" aria-label="第二季 無燈寺，查看章節">查看章節<svg><use href="#i-right"/></svg></button>
+          </article>
+          <article class="cover" data-season="3">
+            <div class="art"></div>
+            <div class="cover-text">
+              <div class="season-no">第三季<span></span><small>12 章</small></div>
+              <h3>五十三分</h3>
+              <p>第一夜失蹤的阿哲還在線上。<br>「你們那邊，耳機拔得掉嗎？」</p>
+            </div>
+            <button class="link" data-act="season" data-num="3" aria-label="第三季 五十三分，查看章節">查看章節<svg><use href="#i-right"/></svg></button>
+          </article>
+          <article class="cover" data-season="4">
+            <div class="art"></div>
+            <div class="cover-text">
+              <div class="season-no">第四季<span></span><small>10 章</small></div>
+              <h3>返航</h3>
+              <p>六百日圓買來的冰箱磁鐵，<br>屋頂上有個小孩在收衣服。</p>
+            </div>
+            <button class="link" data-act="season" data-num="4" aria-label="第四季 返航，查看章節">查看章節<svg><use href="#i-right"/></svg></button>
+          </article>
+          <article class="cover" data-season="5">
+            <div class="art"></div>
+            <div class="cover-text">
+              <div class="season-no">第五季<span></span><small>10 章</small></div>
+              <h3>明天見</h3>
+              <p>潘先生嫌我在他掌心寫字太用力。<br>可是我要到明天早上才會寫。</p>
+            </div>
+            <button class="link" data-act="season" data-num="5" aria-label="第五季 明天見，查看章節">查看章節<svg><use href="#i-right"/></svg></button>
           </article>
         </div>
       </section>
@@ -143,10 +170,13 @@
   <dialog id="panel" aria-labelledby="panel-title">
     <header class="panel-head"><h2 id="panel-title"></h2><button class="icon-button" aria-label="關閉" data-act="close"><svg><use href="#i-close"/></svg></button></header>
     <section id="catalog" hidden>
-      <label class="search"><svg><use href="#i-search"/></svg><input type="search" aria-label="搜尋兩季章節" placeholder="搜尋兩季的章名或章號" autocomplete="off"></label>
+      <label class="search"><svg><use href="#i-search"/></svg><input type="search" aria-label="搜尋全五季章節" placeholder="搜尋季名、章名或章號" autocomplete="off"></label>
       <div class="tabs" role="group" aria-label="選擇季別">
-        <button data-num="1" data-act="switch">第一季・萬念會</button>
-        <button data-num="2" data-act="switch">第二季・無燈寺</button>
+        <button data-num="1" data-act="switch">第一季<span>萬念會</span></button>
+        <button data-num="2" data-act="switch">第二季<span>無燈寺</span></button>
+        <button data-num="3" data-act="switch">第三季<span>五十三分</span></button>
+        <button data-num="4" data-act="switch">第四季<span>返航</span></button>
+        <button data-num="5" data-act="switch">第五季<span>明天見</span></button>
       </div>
       <div class="scroll" id="chapters"></div>
     </section>
